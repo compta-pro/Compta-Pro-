@@ -16,6 +16,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1d2125;--tx:#e8eaed;--mu:#9aa3ad;--bd:#2d3338;--ac:#2dd4bf;--in:#4ade80;--out:#fb923c;--bad:#f87171;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#14171a;--card:#1d2125;--tx:#e8eaed;--mu:#9aa3ad;--bd:#2d3338;--ac:#2dd4bf;--in:#4ade80;--out:#fb923c;--bad:#f87171;color-scheme:dark}
 *{box-sizing:border-box}
+.lg h1{font-size:22px;margin:14px 0 4px}.lg h2{font-size:16px;margin:18px 0 6px}.lg p{font-size:14px;line-height:1.6;margin:0 0 8px}
 body.vendeur [data-t="prod"],body.vendeur [data-t="bil"],body.vendeur [data-t="dep"],body.vendeur [data-t="eq"],body.vendeur [data-tdel]{display:none}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px}
@@ -54,6 +55,7 @@ label{font-size:13px;color:var(--mu)}
 <label>Email</label><input id="ae" type="email" autocomplete="username">
 <label>Mot de passe (6 caractères minimum)</label><input id="ap" type="password" autocomplete="current-password">
 <div id="af2" hidden><label id="axl"></label><input id="ax" autocomplete="off"></div>
+<div id="acg" hidden><label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx);margin:6px 0 12px"><input type="checkbox" id="acc" style="width:auto;margin:3px 0 0"><span>J’accepte les <a href="#" id="lk">conditions d’utilisation et la politique de confidentialité</a>.</span></label></div>
 <button class="btn" id="ago">Se connecter</button><p class="msg" id="am2"></p></div>
 <div id="app" hidden>
 <h1 style="display:flex;justify-content:space-between;align-items:center"><span id="ttl">📦 Gestion de stock</span><button class="btn sm" id="out" style="color:var(--tx)">Quitter</button></h1>
@@ -128,7 +130,30 @@ label{font-size:13px;color:var(--mu)}
 <div id="plist"></div>
 </section>
 </div>
-<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v4</p></main>
+<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v5 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
+<div id="legal" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);overflow-y:auto;padding:16px"><div class="lg" style="max-width:640px;margin:0 auto;padding-bottom:40px">
+<button class="btn sm" id="lx" style="color:var(--tx)">← Retour</button>
+<h1>Conditions d’utilisation</h1><p class="mu">Dernière mise à jour : 30 novembre 2026</p>
+<h2>1. Qui sommes-nous ?</h2><p>Compta-Pro est une application de gestion (stock, ventes, dépenses, clients et fournisseurs) créée et éditée par William SAVADOGO, gestionnaire de stock. Contact : WhatsApp +226 67 70 41 68.</p>
+<h2>2. Votre compte</h2><p>Pour utiliser l’application, vous créez un compte avec une adresse e-mail et un mot de passe. Gardez votre mot de passe secret : vous êtes responsable de ce qui est fait avec votre compte. Le patron est responsable des vendeurs à qui il donne le code de l’entreprise.</p>
+<h2>3. Vos données restent à vous</h2><p>Les informations que vous saisissez (produits, prix, ventes, dépenses, clients…) vous appartiennent. L’éditeur ne les revend pas et ne les utilise que pour faire fonctionner l’application et vous aider en cas de problème.</p>
+<h2>4. Ce que vous vous engagez à faire</h2><p>Utiliser l’application pour une activité légale, ne pas chercher à accéder aux données d’une autre entreprise et ne pas perturber le service. Si vous saisissez des informations sur vos clients ou fournisseurs (nom, téléphone), vous devez avoir le droit de le faire.</p>
+<h2>5. Un service fourni « en l’état »</h2><p>L’éditeur fait de son mieux pour que l’application fonctionne bien, mais ne peut pas garantir qu’elle soit toujours disponible ni sans erreur. Vérifiez vos chiffres. Compta-Pro est un outil d’aide à la gestion : ce n’est pas un conseil comptable, fiscal ou juridique. Faites régulièrement un export Excel pour garder une sauvegarde.</p>
+<h2>6. Responsabilité</h2><p>Dans la limite de ce que la loi permet, l’éditeur n’est pas responsable des pertes indirectes : manque à gagner, décision prise à partir des chiffres de l’application, données perdues faute de sauvegarde.</p>
+<h2>7. Arrêter ou suspendre</h2><p>Vous pouvez arrêter d’utiliser l’application à tout moment et demander la suppression de votre compte et de vos données. L’éditeur peut suspendre un compte en cas d’abus ou d’usage illégal.</p>
+<h2>8. Changements</h2><p>Ces conditions peuvent évoluer. La date de mise à jour est indiquée en haut. En continuant à utiliser l’application, vous acceptez la version en vigueur.</p>
+<h1 style="margin-top:34px">Politique de confidentialité</h1><p class="mu">Dernière mise à jour : 30 novembre 2026</p>
+<h2>1. Les informations que nous gardons</h2><p>Votre nom, votre e-mail, votre rôle (patron ou vendeur) et la date où vous avez accepté ces conditions. Ainsi que les informations de votre entreprise que vous saisissez : produits, prix, mouvements de stock, ventes, dépenses, noms et téléphones de clients et de fournisseurs.</p>
+<h2>2. Pourquoi</h2><p>Uniquement pour faire fonctionner l’application : vous connecter, afficher vos chiffres, partager les données entre le patron et ses vendeurs. Il n’y a pas de publicité et vos données ne sont pas vendues.</p>
+<h2>3. Où elles sont gardées</h2><p>Chez Firebase, un service de Google. Les serveurs peuvent se trouver en dehors du Burkina Faso.</p>
+<h2>4. Qui peut les voir</h2><p>Chaque entreprise ne voit que ses propres données. Le patron voit tout ; les vendeurs ont un accès limité (pas de bilan, de dépenses ni de gestion des produits). L’éditeur peut techniquement accéder à la base de données pour la maintenance ou pour vous aider, et ne l’utilise que pour cela.</p>
+<h2>5. Reçus WhatsApp</h2><p>Quand vous envoyez un reçu par WhatsApp, son contenu passe par WhatsApp, qui a ses propres règles.</p>
+<h2>6. Stockage sur votre appareil</h2><p>L’application garde quelques informations dans votre navigateur pour fonctionner plus vite, même avec une mauvaise connexion, et pour vous garder connecté. Elles ne servent pas à vous suivre à des fins publicitaires.</p>
+<h2>7. Combien de temps</h2><p>Tant que votre compte existe. Sur demande, vos données sont supprimées.</p>
+<h2>8. Vos droits</h2><p>Vous pouvez demander à voir, corriger ou supprimer vos données en écrivant à l’éditeur sur WhatsApp.</p>
+<h2>9. Sécurité</h2><p>Les accès sont protégés par des comptes et des règles d’accès. Aucun système n’est parfait : choisissez un mot de passe solide et ne le partagez pas.</p>
+<h2>10. Contact</h2><p>William SAVADOGO, gestionnaire de stock. WhatsApp : +226 67 70 41 68.</p>
+</div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -257,6 +282,8 @@ function showReceipt(lines,tot,paid,cl,d){
 $('rcpt').onclick=function(e){
  if(e.target.id==='rwa'){window.open('https://wa.me/'+rph+'?text='+encodeURIComponent(rtxt),'_blank')}
  else if(e.target.id==='rsh'){if(navigator.share)navigator.share({text:rtxt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(rtxt).then(function(){$('cm').textContent='Reçu copié ✓'})}};
+function openLegal(e){if(e)e.preventDefault();$('legal').hidden=false;$('legal').scrollTop=0}
+$('lk').onclick=openLegal;$('lk2').onclick=openLegal;$('lx').onclick=function(){$('legal').hidden=true};
 var cfg={apiKey:"AIzaSyCWv95YX_GIAaVXQARP2h7rZCB1r_Z6Tjs",authDomain:"compta-pro-1ea61.firebaseapp.com",projectId:"compta-pro-1ea61",appId:"1:1044404681870:web:33de68bdea994d29a9dddf"};
 var au,fs,bizId,role,busy=false,unsub=[],team=[];
 function errMsg(e){var c=e&&e.code||'';return({'auth/invalid-credential':'Email ou mot de passe incorrect.','auth/email-already-in-use':'Cet email est déjà utilisé.','auth/weak-password':'Mot de passe trop court (6 minimum).','auth/invalid-email':'Email invalide.','permission-denied':'Code d’entreprise invalide ou accès refusé.','auth/network-request-failed':'Pas de connexion internet.'})[c]||('Erreur : '+(c||(e&&e.message)))}
@@ -286,7 +313,7 @@ async function enter(u){try{
 var mode='login';
 $('am').onclick=function(e){var m=e.target.getAttribute('data-m');if(!m)return;mode=m;
  [].forEach.call(this.children,function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});
- $('af1').hidden=$('af2').hidden=m==='login';
+ $('af1').hidden=$('af2').hidden=$('acg').hidden=m==='login';
  $('axl').textContent=m==='patron'?'Nom de l’entreprise':'Code de l’entreprise (donné par le patron)';
  $('ago').textContent=m==='login'?'Se connecter':m==='patron'?'Créer mon entreprise':'Rejoindre'};
 $('ago').onclick=async function(){
@@ -295,12 +322,13 @@ $('ago').onclick=async function(){
   if(mode==='login'){await signInWithEmailAndPassword(au,em,pw);return}
   var nm=$('an').value.trim(),x=$('ax').value.trim();
   if(!nm||!x){$('am2').textContent='Remplissez tous les champs.';return}
+  if(!$('acc').checked){$('am2').textContent='Vous devez accepter les conditions pour créer un compte.';return}
   busy=true;var c=await createUserWithEmailAndPassword(au,em,pw),uid=c.user.uid;
   try{
    if(mode==='patron'){var a=new Uint8Array(8);crypto.getRandomValues(a);var bid=[].map.call(a,function(v){return('0'+v.toString(16)).slice(-2)}).join('');
     await setDoc(doc(fs,'biz',bid),{name:x,owner:uid});
-    await setDoc(doc(fs,'users',uid),{name:nm,email:em,role:'patron',bizId:bid})}
-   else await setDoc(doc(fs,'users',uid),{name:nm,email:em,role:'vendeur',bizId:x})
+    await setDoc(doc(fs,'users',uid),{name:nm,email:em,role:'patron',bizId:bid,cgu:new Date().toISOString()})}
+   else await setDoc(doc(fs,'users',uid),{name:nm,email:em,role:'vendeur',bizId:x,cgu:new Date().toISOString()})
   }catch(e){await c.user.delete();throw e}
   busy=false;await enter(c.user)
  }catch(e){busy=false;$('am2').textContent=errMsg(e)}};
