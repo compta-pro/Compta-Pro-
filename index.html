@@ -148,7 +148,7 @@ label{font-size:13px;color:var(--mu)}
 <div id="plist"></div>
 </section>
 </div>
-<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v10 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
+<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v11 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
 <div id="legal" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);overflow-y:auto;padding:16px"><div class="lg" style="max-width:640px;margin:0 auto;padding-bottom:40px">
 <button class="btn sm" id="lx" style="color:var(--tx)">← Retour</button>
 <h1>Conditions d’utilisation</h1><p class="mu">Dernière mise à jour : 30 novembre 2026</p>
@@ -409,7 +409,7 @@ $('invcp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeTe
 $('out').onclick=function(){unsub.forEach(function(f){f()});unsub=[];DB={products:[],moves:[],parties:[],pays:[],expenses:[]};signOut(au)};
 if(cfg.apiKey==='COLLE_ICI'){$('am2').textContent='Configuration Firebase manquante : colle ta config en haut du script (voir LISEZMOI.md).'}
 else{var fa=initializeApp(cfg);
- var AC_KEY='COLLE_ICI';if(AC_KEY!=='COLLE_ICI')initializeAppCheck(fa,{provider:new ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});au=getAuth(fa);au.languageCode='fr';
+ var AC_KEY='6LfrQj0uAAAAAJqHuPeGnVt2KBrbSEkdUoHqdyW6';if(AC_KEY!=='COLLE_ICI')initializeAppCheck(fa,{provider:new ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});au=getAuth(fa);au.languageCode='fr';
  fs=initializeFirestore(fa,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  onAuthStateChanged(au,function(u){if(busy)return;
   if(!u){$('auth').hidden=false;$('vf').hidden=true;$('app').hidden=true;document.body.className='';render();return}
