@@ -61,6 +61,12 @@ label{font-size:13px;color:var(--mu)}
 <div id="af2" hidden><label id="axl"></label><input id="ax" autocomplete="off"></div>
 <div id="acg" hidden><label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx);margin:6px 0 12px"><input type="checkbox" id="acc" style="width:auto;margin:3px 0 0"><span>J’accepte les <a href="#" id="lk">conditions d’utilisation et la politique de confidentialité</a>.</span></label></div>
 <button class="btn" id="ago">Se connecter</button><p id="fgw" style="margin:12px 0 0;font-size:14px;text-align:center"><a href="#" id="fgt">Mot de passe oublié ?</a></p><p class="msg" id="am2"></p></div>
+<div id="vf" class="card" hidden><h1 style="margin-bottom:8px">Vérifiez votre e-mail</h1>
+<p class="mu" id="vfm" style="font-size:14px;line-height:1.5;margin-bottom:12px"></p>
+<button class="btn" id="vfok">J’ai vérifié mon e-mail</button>
+<button class="btn" id="vfre" style="margin-top:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd)">Renvoyer l’e-mail</button>
+<p class="msg" id="vfmsg"></p>
+<p style="text-align:center;font-size:14px;margin-top:10px"><a href="#" id="vfout">Changer de compte</a></p></div>
 <div id="app" hidden>
 <h1 style="display:flex;justify-content:space-between;align-items:center"><span id="ttl">📦 Gestion de stock</span><button class="btn sm" id="out" style="color:var(--tx)">Quitter</button></h1>
 <div class="stats">
@@ -117,7 +123,12 @@ label{font-size:13px;color:var(--mu)}
 <label>Note</label><input id="dn" type="text">
 <button class="btn" id="dok">Enregistrer la dépense</button><p class="msg" id="dm"></p><div id="dlist"></div>
 </section>
-<section id="eq" class="card" hidden><p class="mu">Code à donner à tes vendeurs pour qu’ils rejoignent l’entreprise (à garder privé) :</p><input id="code" readonly><div id="team"></div></section>
+<section id="eq" class="card" hidden>
+<p class="mu" style="margin-bottom:10px">Pour ajouter un vendeur, créez une invitation : un code à usage unique, valable 48 heures. Envoyez-le-lui en privé.</p>
+<button class="btn" id="inv">Créer une invitation</button>
+<div id="invbox" hidden style="margin:12px 0"><label>Code d’invitation</label><input id="invcode" readonly style="font-size:20px;letter-spacing:1px;text-align:center">
+<div class="g2"><button class="btn" id="invwa">WhatsApp</button><button class="btn" id="invcp" style="background:var(--card);color:var(--tx);border:1px solid var(--bd)">Copier</button></div></div>
+<div id="team"></div></section>
 <section id="tie" class="card" hidden>
 <div class="seg"><button class="in on" data-tk="supplier">Fournisseur</button><button class="out" data-tk="client">Client</button></div>
 <label>Nom</label><input id="tn" type="text">
@@ -137,12 +148,12 @@ label{font-size:13px;color:var(--mu)}
 <div id="plist"></div>
 </section>
 </div>
-<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v8 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
+<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v10 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
 <div id="legal" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);overflow-y:auto;padding:16px"><div class="lg" style="max-width:640px;margin:0 auto;padding-bottom:40px">
 <button class="btn sm" id="lx" style="color:var(--tx)">← Retour</button>
 <h1>Conditions d’utilisation</h1><p class="mu">Dernière mise à jour : 30 novembre 2026</p>
 <h2>1. Qui sommes-nous ?</h2><p>Compta-Pro est une application de gestion (stock, ventes, dépenses, clients et fournisseurs) créée et éditée par William SAVADOGO, gestionnaire de stock. Contact : WhatsApp +226 67 70 41 68.</p>
-<h2>2. Votre compte</h2><p>Pour utiliser l’application, vous créez un compte avec une adresse e-mail et un mot de passe. Gardez votre mot de passe secret : vous êtes responsable de ce qui est fait avec votre compte. Le patron est responsable des vendeurs à qui il donne le code de l’entreprise.</p>
+<h2>2. Votre compte</h2><p>Pour utiliser l’application, vous créez un compte avec une adresse e-mail et un mot de passe. Gardez votre mot de passe secret : vous êtes responsable de ce qui est fait avec votre compte. Le patron est responsable des vendeurs qu’il invite dans l’entreprise.</p>
 <h2>3. Vos données restent à vous</h2><p>Les informations que vous saisissez (produits, prix, ventes, dépenses, clients…) vous appartiennent. L’éditeur ne les revend pas et ne les utilise que pour faire fonctionner l’application et vous aider en cas de problème.</p>
 <h2>4. Ce que vous vous engagez à faire</h2><p>Utiliser l’application pour une activité légale, ne pas chercher à accéder aux données d’une autre entreprise et ne pas perturber le service. Si vous saisissez des informations sur vos clients ou fournisseurs (nom, téléphone), vous devez avoir le droit de le faire.</p>
 <h2>5. Un service fourni « en l’état »</h2><p>L’éditeur fait de son mieux pour que l’application fonctionne bien, mais ne peut pas garantir qu’elle soit toujours disponible ni sans erreur. Vérifiez vos chiffres. Compta-Pro est un outil d’aide à la gestion : ce n’est pas un conseil comptable, fiscal ou juridique. Faites régulièrement un export Excel pour garder une sauvegarde.</p>
@@ -163,8 +174,9 @@ label{font-size:13px;color:var(--mu)}
 </div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,sendEmailVerification,updateProfile} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,query,where,writeBatch} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 var DB={products:[],moves:[],parties:[],pays:[],expenses:[]};
 function save(){}
 var $=function(i){return document.getElementById(i)};
@@ -318,35 +330,55 @@ $('fgt').onclick=function(e){e.preventDefault();var em=$('ae').value.trim();
  sendPasswordResetEmail(au,em).then(function(){$('am2').textContent='Si un compte existe avec cet e-mail, un lien pour choisir un nouveau mot de passe vient d’être envoyé. Pensez à regarder dans les courriers indésirables (spam).'}).catch(function(x){$('am2').textContent=errMsg(x)})};
 var cfg={apiKey:"AIzaSyCWv95YX_GIAaVXQARP2h7rZCB1r_Z6Tjs",authDomain:"compta-pro-1ea61.firebaseapp.com",projectId:"compta-pro-1ea61",appId:"1:1044404681870:web:33de68bdea994d29a9dddf"};
 var au,fs,bizId,role,busy=false,unsub=[],team=[];
-function errMsg(e){var c=e&&e.code||'';return({'auth/invalid-credential':'Email ou mot de passe incorrect.','auth/email-already-in-use':'Cet email est déjà utilisé.','auth/weak-password':'Mot de passe trop court (6 minimum).','auth/invalid-email':'Email invalide.','permission-denied':'Code d’entreprise invalide ou accès refusé.','auth/network-request-failed':'Pas de connexion internet.'})[c]||('Erreur : '+(c||(e&&e.message)))}
+function errMsg(e){var c=e&&e.code||'';return({'auth/invalid-credential':'Email ou mot de passe incorrect.','auth/email-already-in-use':'Cet email est déjà utilisé.','auth/weak-password':'Mot de passe trop court (6 minimum).','auth/invalid-email':'Email invalide.','permission-denied':'Accès refusé.','auth/network-request-failed':'Pas de connexion internet.','auth/too-many-requests':'Trop d’essais. Réessayez dans quelques minutes.'})[c]||('Erreur : '+(c||(e&&e.message)))}
 function put(col,o){o.ts=Date.now();var id=o.id||('m'+Date.now()+Math.random().toString(36).slice(2,6));
  return setDoc(doc(fs,'biz',bizId,col,id),JSON.parse(JSON.stringify(o))).catch(function(e){$('xm').textContent=errMsg(e)})}
 function rm(col,id){return deleteDoc(doc(fs,'biz',bizId,col,id)).catch(function(e){$('xm').textContent=errMsg(e)})}
 function start(){
- ['products','moves','parties','pays','expenses'].forEach(function(col){
+ ['products','moves','parties','pays'].concat(role==='patron'?['expenses']:[]).forEach(function(col){
   unsub.push(onSnapshot(collection(fs,'biz',bizId,col),function(s){
    DB[col]=s.docs.map(function(d){var o=d.data();o._id=d.id;return o});
    if(col==='moves')DB.moves.sort(function(a,b){return(a.ts||0)-(b.ts||0)});render()},
    function(e){$('xm').textContent=errMsg(e)}))});
  unsub.push(onSnapshot(query(collection(fs,'users'),where('bizId','==',bizId)),function(s){
   team=s.docs.map(function(d){var o=d.data();o.uid=d.id;return o});renderEq()},function(){}))}
-function renderEq(){$('code').value=bizId;
+function renderEq(){
  $('team').innerHTML=team.map(function(m){return '<div class="row"><div>'+esc(m.name||'')+'<div class="mu">'+(m.role==='patron'?'Patron':'Vendeur')+' · '+esc(m.email||'')+'</div></div>'+(m.role==='vendeur'?'<button class="btn sm" data-ud="'+m.uid+'">Retirer</button>':'')+'</div>'}).join('')}
 $('team').onclick=function(e){var u=e.target.getAttribute('data-ud');if(!u)return;
  if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}
  deleteDoc(doc(fs,'users',u)).catch(function(x){$('xm').textContent=errMsg(x)})};
+var justSent=false;
+function showVerify(u,send){$('auth').hidden=true;$('app').hidden=true;$('vf').hidden=false;
+ $('vfm').textContent='Nous avons envoyé un lien de confirmation à '+u.email+'. Ouvrez votre messagerie (regardez aussi les courriers indésirables), appuyez sur le lien, puis revenez ici et appuyez sur « J’ai vérifié mon e-mail ».';
+ if(send)sendEmailVerification(u).catch(function(){})}
+async function createProfile(u){
+ var p=null;try{p=JSON.parse(u.displayName||'null')}catch(e){}
+ if(!p||!p.mode){$('am2').textContent='Profil introuvable pour ce compte. Créez un nouveau compte.';await signOut(au);return false}
+ var bt=writeBatch(fs),now=new Date().toISOString();
+ if(p.mode==='patron'){var bid=rnd(8);
+  bt.set(doc(fs,'biz',bid),{name:p.x,owner:u.uid,ts:Date.now()});
+  bt.set(doc(fs,'users',u.uid),{name:p.nm,email:u.email,role:'patron',bizId:bid,cgu:now})}
+ else{var iv=await getDoc(doc(fs,'invites',p.x));
+  if(!iv.exists()||iv.data().used||iv.data().exp<Date.now()){$('am2').textContent='Invitation invalide, déjà utilisée ou expirée. Demandez-en une nouvelle au patron. Votre inscription a été annulée : recommencez avec le nouveau code.';try{await u.delete()}catch(e0){await signOut(au)}return false}
+  bt.set(doc(fs,'users',u.uid),{name:p.nm,email:u.email,role:'vendeur',bizId:iv.data().bizId,cgu:now,invite:p.x});
+  bt.update(doc(fs,'invites',p.x),{used:true,usedBy:u.uid})}
+ await bt.commit();return true}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return [].map.call(a,function(v){return('0'+v.toString(16)).slice(-2)}).join('')}
 async function enter(u){try{
+ await u.reload();
+ if(!u.emailVerified){showVerify(u,!justSent);justSent=false;return}
+ await u.getIdToken(true);
  var s=await getDoc(doc(fs,'users',u.uid));
- if(!s.exists()){$('am2').textContent='Profil introuvable pour ce compte.';await signOut(au);return}
+ if(!s.exists()){if(!(await createProfile(u)))return;s=await getDoc(doc(fs,'users',u.uid))}
  var p=s.data();role=p.role;bizId=p.bizId;document.body.className=role==='patron'?'':'vendeur';
- $('auth').hidden=true;$('app').hidden=false;
+ $('auth').hidden=true;$('vf').hidden=true;$('app').hidden=false;
  getDoc(doc(fs,'biz',bizId)).then(function(b){if(b.exists())$('ttl').textContent='📦 '+b.data().name}).catch(function(){});
  start()}catch(e){$('am2').textContent=errMsg(e)}}
 var mode='login';
 $('am').onclick=function(e){var m=e.target.getAttribute('data-m');if(!m)return;mode=m;
  [].forEach.call(this.children,function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});
  $('af1').hidden=$('af2').hidden=$('acg').hidden=m==='login';$('fgw').hidden=m!=='login';
- $('axl').textContent=m==='patron'?'Nom de l’entreprise':'Code de l’entreprise (donné par le patron)';
+ $('axl').textContent=m==='patron'?'Nom de l’entreprise':'Code d’invitation (donné par le patron)';
  $('ago').textContent=m==='login'?'Se connecter':m==='patron'?'Créer mon entreprise':'Rejoindre'};
 $('ago').onclick=async function(){
  if(!au)return;$('am2').textContent='';var em=$('ae').value.trim(),pw=$('ap').value;
@@ -354,22 +386,33 @@ $('ago').onclick=async function(){
   if(mode==='login'){await signInWithEmailAndPassword(au,em,pw);return}
   var nm=$('an').value.trim(),x=$('ax').value.trim();
   if(!nm||!x){$('am2').textContent='Remplissez tous les champs.';return}
+  if(nm.length>60||(mode==='patron'&&x.length>60)){$('am2').textContent='Nom trop long (60 caractères maximum).';return}
+  if(mode==='vendeur'){x=x.replace(/[^0-9a-f]/gi,'').toLowerCase();if(x.length!==12){$('am2').textContent='Code d’invitation invalide.';return}}
   if(!$('acc').checked){$('am2').textContent='Vous devez accepter les conditions pour créer un compte.';return}
-  busy=true;var c=await createUserWithEmailAndPassword(au,em,pw),uid=c.user.uid;
-  try{
-   if(mode==='patron'){var a=new Uint8Array(8);crypto.getRandomValues(a);var bid=[].map.call(a,function(v){return('0'+v.toString(16)).slice(-2)}).join('');
-    await setDoc(doc(fs,'biz',bid),{name:x,owner:uid});
-    await setDoc(doc(fs,'users',uid),{name:nm,email:em,role:'patron',bizId:bid,cgu:new Date().toISOString()})}
-   else await setDoc(doc(fs,'users',uid),{name:nm,email:em,role:'vendeur',bizId:x,cgu:new Date().toISOString()})
-  }catch(e){await c.user.delete();throw e}
+  busy=true;var c=await createUserWithEmailAndPassword(au,em,pw);
+  try{await updateProfile(c.user,{displayName:JSON.stringify({mode:mode,nm:nm,x:x})});await sendEmailVerification(c.user);justSent=true}
+  catch(e2){await c.user.delete();throw e2}
   busy=false;await enter(c.user)
  }catch(e){busy=false;$('am2').textContent=errMsg(e)}};
+$('vfok').onclick=function(){if(au.currentUser)enter(au.currentUser)};
+$('vfre').onclick=function(){if(!au.currentUser)return;sendEmailVerification(au.currentUser).then(function(){$('vfmsg').textContent='E-mail renvoyé. Regardez aussi dans les courriers indésirables.'}).catch(function(x){$('vfmsg').textContent=errMsg(x)})};
+$('vfout').onclick=function(e){e.preventDefault();signOut(au)};
+var icode='';
+$('inv').onclick=async function(){var tok=rnd(6);
+ try{await setDoc(doc(fs,'invites',tok),{bizId:bizId,exp:Date.now()+172800000,used:false,by:au.currentUser.uid});
+  icode=tok.toUpperCase().replace(/(.{4})/g,'$1-').slice(0,-1);$('invcode').value=icode;$('invbox').hidden=false}
+ catch(e){$('xm').textContent=errMsg(e)}};
+$('invwa').onclick=function(){var bn=$('ttl').textContent.replace('📦 ','');
+ var m='Bonjour, voici votre code d’invitation pour rejoindre '+bn+' sur Compta-Pro : '+icode+'\n(valable 48 h, à usage unique)\nOuvrez https://compta-pro.github.io/Compta-Pro-/ , choisissez « Rejoindre » et saisissez ce code.';
+ window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')};
+$('invcp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(icode).then(function(){$('invcp').textContent='Copié ✓'})};
 $('out').onclick=function(){unsub.forEach(function(f){f()});unsub=[];DB={products:[],moves:[],parties:[],pays:[],expenses:[]};signOut(au)};
 if(cfg.apiKey==='COLLE_ICI'){$('am2').textContent='Configuration Firebase manquante : colle ta config en haut du script (voir LISEZMOI.md).'}
-else{var fa=initializeApp(cfg);au=getAuth(fa);au.languageCode='fr';
+else{var fa=initializeApp(cfg);
+ var AC_KEY='COLLE_ICI';if(AC_KEY!=='COLLE_ICI')initializeAppCheck(fa,{provider:new ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});au=getAuth(fa);au.languageCode='fr';
  fs=initializeFirestore(fa,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  onAuthStateChanged(au,function(u){if(busy)return;
-  if(!u){$('auth').hidden=false;$('app').hidden=true;document.body.className='';render();return}
+  if(!u){$('auth').hidden=false;$('vf').hidden=true;$('app').hidden=true;document.body.className='';render();return}
   enter(u)})}
 
 render();
