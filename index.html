@@ -53,14 +53,47 @@ label{font-size:13px;color:var(--mu)}
 <body>
 <main>
 <button class="btn" id="inst" hidden style="margin-bottom:12px">📲 Installer l’application</button>
-<div id="auth" class="card"><h1 style="display:flex;align-items:center;gap:12px"><img src="icon-192.png" alt="" width="48" height="48" style="border-radius:12px">Compta-Pro</h1>
+<div id="home">
+<div style="background:#0f766e;color:#fff;border-radius:20px;padding:26px 22px;position:relative;overflow:hidden">
+<div style="position:absolute;right:-60px;top:-60px;width:170px;height:170px;border-radius:50%;background:#f59e0b"></div>
+<div style="position:relative;display:flex;align-items:center;gap:10px"><img src="icon-192.png" width="44" height="44" style="border-radius:11px" alt=""><b style="font-size:20px">Compta-Pro</b></div>
+<h1 style="position:relative;font-size:32px;line-height:1.1;margin:22px 0 10px;font-weight:800">Gérez votre commerce depuis votre téléphone.</h1>
+<p style="position:relative;font-size:16px;line-height:1.45;margin:0 0 20px">Stock, ventes, dépenses et dettes : tout est au même endroit, pour les boutiques, les pharmacies et les entreprises.</p>
+<div style="position:relative;display:flex;gap:10px;flex-wrap:wrap"><button class="btn go-signup" style="width:auto;background:#f59e0b;color:#1b1f24;padding:13px 22px">Créer un compte</button><button class="btn go-login" style="width:auto;background:transparent;color:#fff;border:2px solid #fff;padding:11px 22px">Se connecter</button></div>
+</div>
+<h2 style="font-size:18px;margin:26px 0 12px">Tout ce qu’il vous faut</h2>
+<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px"><div style="flex:none;width:44px;height:44px;border-radius:12px;background:#d9f0ed;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div><div><b style="font-size:16px">Stock en temps réel</b><div class="mu" style="font-size:14px;line-height:1.4;margin-top:2px">Entrées, sorties et alerte quand un produit est presque fini.</div></div></div>
+<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px"><div style="flex:none;width:44px;height:44px;border-radius:12px;background:#d9f0ed;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h3l2.5 11h10L21 7H7"/></svg></div><div><b style="font-size:16px">Caisse et reçus WhatsApp</b><div class="mu" style="font-size:14px;line-height:1.4;margin-top:2px">Encaissez vite et envoyez le reçu à votre client sur WhatsApp.</div></div></div>
+<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px"><div style="flex:none;width:44px;height:44px;border-radius:12px;background:#d9f0ed;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><div><b style="font-size:16px">Dépenses et bilan</b><div class="mu" style="font-size:14px;line-height:1.4;margin-top:2px">Votre marge et votre résultat net, sans calcul à la main.</div></div></div>
+<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px"><div style="flex:none;width:44px;height:44px;border-radius:12px;background:#d9f0ed;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5a3.5 3.5 0 010 6.5M18 14c2.2.6 3.5 2.6 3.5 6"/></svg></div><div><b style="font-size:16px">Clients, fournisseurs et dettes</b><div class="mu" style="font-size:14px;line-height:1.4;margin-top:2px">Qui vous doit de l’argent, à qui vous devez, avec un rappel sur WhatsApp.</div></div></div>
+<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px"><div style="flex:none;width:44px;height:44px;border-radius:12px;background:#d9f0ed;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b style="font-size:16px">Patron et vendeurs</b><div class="mu" style="font-size:14px;line-height:1.4;margin-top:2px">Chaque vendeur a son compte. Vous seul voyez les bénéfices.</div></div></div>
+<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px"><div style="flex:none;width:44px;height:44px;border-radius:12px;background:#d9f0ed;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><div><b style="font-size:16px">Export Excel</b><div class="mu" style="font-size:14px;line-height:1.4;margin-top:2px">Récupérez vos chiffres dans un fichier Excel en un appui.</div></div></div>
+<h2 style="font-size:18px;margin:26px 0 12px">Comment ça marche</h2>
+<div class="card" style="padding:16px">
+<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px"><div style="flex:none;width:32px;height:32px;border-radius:50%;background:#f59e0b;color:#1b1f24;font-weight:800;display:flex;align-items:center;justify-content:center">1</div><div><b>Créez votre compte</b><div class="mu" style="font-size:14px">Votre e-mail est vérifié, puis vous créez votre entreprise.</div></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px"><div style="flex:none;width:32px;height:32px;border-radius:50%;background:#f59e0b;color:#1b1f24;font-weight:800;display:flex;align-items:center;justify-content:center">2</div><div><b>Ajoutez vos produits</b><div class="mu" style="font-size:14px">Prix d’achat, prix de vente et stock de départ.</div></div></div>
+<div style="margin-bottom:0"><div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px"><div style="flex:none;width:32px;height:32px;border-radius:50%;background:#f59e0b;color:#1b1f24;font-weight:800;display:flex;align-items:center;justify-content:center">3</div><div><b>Vendez et suivez vos chiffres</b><div class="mu" style="font-size:14px">Ventes, dépenses, bilan et dettes au même endroit.</div></div></div></div>
+</div>
+<h2 style="font-size:18px;margin:26px 0 12px">Vos données</h2>
+<div class="card" style="padding:16px;font-size:14px;line-height:1.6">
+<div>✓ Votre e-mail est vérifié avant d’ouvrir un compte.</div>
+<div>✓ Vos vendeurs rejoignent par invitation : vous pouvez les retirer à tout moment.</div>
+<div>✓ Vos données restent à vous. Faites un export Excel quand vous voulez.</div>
+</div>
+<h2 style="font-size:18px;margin:26px 0 12px">Créé par</h2>
+<div class="card" style="padding:16px"><b>William SAVADOGO</b><div class="mu" style="margin:2px 0 12px">Gestionnaire de stock</div>
+<a class="btn" href="https://wa.me/22667704168" target="_blank" rel="noopener" style="display:block;text-decoration:none">Écrire sur WhatsApp</a></div>
+<div style="margin:26px 0 8px;text-align:center"><button class="btn go-signup">Créer mon compte</button>
+<p style="margin:12px 0 0;font-size:14px"><a href="#" class="go-invite">J’ai un code d’invitation</a> · <a href="#" class="go-login">Se connecter</a></p></div>
+</div>
+<div id="auth" class="card" hidden><h1 style="display:flex;align-items:center;gap:12px"><img src="icon-192.png" alt="" width="48" height="48" style="border-radius:12px">Compta-Pro</h1>
 <div class="seg" id="am"><button class="in on" data-m="login">Connexion</button><button class="in" data-m="patron">Nouvelle entreprise</button><button class="in" data-m="vendeur">Rejoindre</button></div>
 <div id="af1" hidden><label>Votre nom</label><input id="an" autocomplete="name"></div>
 <label>Email</label><input id="ae" type="email" autocomplete="username">
 <label>Mot de passe (6 caractères minimum)</label><input id="ap" type="password" autocomplete="current-password">
 <div id="af2" hidden><label id="axl"></label><input id="ax" autocomplete="off"></div>
 <div id="acg" hidden><label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--tx);margin:6px 0 12px"><input type="checkbox" id="acc" style="width:auto;margin:3px 0 0"><span>J’accepte les <a href="#" id="lk">conditions d’utilisation et la politique de confidentialité</a>.</span></label></div>
-<button class="btn" id="ago">Se connecter</button><p id="fgw" style="margin:12px 0 0;font-size:14px;text-align:center"><a href="#" id="fgt">Mot de passe oublié ?</a></p><p class="msg" id="am2"></p></div>
+<button class="btn" id="ago">Se connecter</button><p id="fgw" style="margin:12px 0 0;font-size:14px;text-align:center"><a href="#" id="fgt">Mot de passe oublié ?</a></p><p class="msg" id="am2"></p><p style="margin:10px 0 0;font-size:14px;text-align:center"><a href="#" id="hback">← Retour à l’accueil</a></p></div>
 <div id="vf" class="card" hidden><h1 style="margin-bottom:8px">Vérifiez votre e-mail</h1>
 <p class="mu" id="vfm" style="font-size:14px;line-height:1.5;margin-bottom:12px"></p>
 <button class="btn" id="vfok">J’ai vérifié mon e-mail</button>
@@ -148,7 +181,7 @@ label{font-size:13px;color:var(--mu)}
 <div id="plist"></div>
 </section>
 </div>
-<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v11 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
+<p class="mu" style="text-align:center;margin:16px 0 0">Compta-Pro · v12 · <a href="#" id="lk2" style="color:inherit">Conditions et confidentialité</a></p></main>
 <div id="legal" hidden style="position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);overflow-y:auto;padding:16px"><div class="lg" style="max-width:640px;margin:0 auto;padding-bottom:40px">
 <button class="btn sm" id="lx" style="color:var(--tx)">← Retour</button>
 <h1>Conditions d’utilisation</h1><p class="mu">Dernière mise à jour : 30 novembre 2026</p>
@@ -328,6 +361,11 @@ $('fgt').onclick=function(e){e.preventDefault();var em=$('ae').value.trim();
  if(!em){$('am2').textContent='Entrez d’abord votre e-mail dans le champ ci-dessus.';return}
  if(!au)return;
  sendPasswordResetEmail(au,em).then(function(){$('am2').textContent='Si un compte existe avec cet e-mail, un lien pour choisir un nouveau mot de passe vient d’être envoyé. Pensez à regarder dans les courriers indésirables (spam).'}).catch(function(x){$('am2').textContent=errMsg(x)})};
+function goAuth(m){$('home').hidden=true;$('auth').hidden=false;var b=document.querySelector('#am [data-m="'+m+'"]');if(b)b.click();window.scrollTo(0,0)}
+document.querySelectorAll('.go-signup').forEach(function(b){b.onclick=function(e){e.preventDefault();goAuth('patron')}});
+document.querySelectorAll('.go-login').forEach(function(b){b.onclick=function(e){e.preventDefault();goAuth('login')}});
+document.querySelectorAll('.go-invite').forEach(function(b){b.onclick=function(e){e.preventDefault();goAuth('vendeur')}});
+$('hback').onclick=function(e){e.preventDefault();$('auth').hidden=true;$('home').hidden=false;window.scrollTo(0,0)};
 var cfg={apiKey:"AIzaSyCWv95YX_GIAaVXQARP2h7rZCB1r_Z6Tjs",authDomain:"compta-pro-1ea61.firebaseapp.com",projectId:"compta-pro-1ea61",appId:"1:1044404681870:web:33de68bdea994d29a9dddf"};
 var au,fs,bizId,role,busy=false,unsub=[],team=[];
 function errMsg(e){var c=e&&e.code||'';return({'auth/invalid-credential':'Email ou mot de passe incorrect.','auth/email-already-in-use':'Cet email est déjà utilisé.','auth/weak-password':'Mot de passe trop court (6 minimum).','auth/invalid-email':'Email invalide.','permission-denied':'Accès refusé.','auth/network-request-failed':'Pas de connexion internet.','auth/too-many-requests':'Trop d’essais. Réessayez dans quelques minutes.'})[c]||('Erreur : '+(c||(e&&e.message)))}
@@ -348,7 +386,7 @@ $('team').onclick=function(e){var u=e.target.getAttribute('data-ud');if(!u)retur
  if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}
  deleteDoc(doc(fs,'users',u)).catch(function(x){$('xm').textContent=errMsg(x)})};
 var justSent=false;
-function showVerify(u,send){$('auth').hidden=true;$('app').hidden=true;$('vf').hidden=false;
+function showVerify(u,send){$('home').hidden=true;$('auth').hidden=true;$('app').hidden=true;$('vf').hidden=false;
  $('vfm').textContent='Nous avons envoyé un lien de confirmation à '+u.email+'. Ouvrez votre messagerie (regardez aussi les courriers indésirables), appuyez sur le lien, puis revenez ici et appuyez sur « J’ai vérifié mon e-mail ».';
  if(send)sendEmailVerification(u).catch(function(){})}
 async function createProfile(u){
@@ -371,7 +409,7 @@ async function enter(u){try{
  var s=await getDoc(doc(fs,'users',u.uid));
  if(!s.exists()){if(!(await createProfile(u)))return;s=await getDoc(doc(fs,'users',u.uid))}
  var p=s.data();role=p.role;bizId=p.bizId;document.body.className=role==='patron'?'':'vendeur';
- $('auth').hidden=true;$('vf').hidden=true;$('app').hidden=false;
+ $('home').hidden=true;$('auth').hidden=true;$('vf').hidden=true;$('app').hidden=false;
  getDoc(doc(fs,'biz',bizId)).then(function(b){if(b.exists())$('ttl').textContent='📦 '+b.data().name}).catch(function(){});
  start()}catch(e){$('am2').textContent=errMsg(e)}}
 var mode='login';
@@ -412,7 +450,7 @@ else{var fa=initializeApp(cfg);
  var AC_KEY='6LfrQj0uAAAAAJqHuPeGnVt2KBrbSEkdUoHqdyW6';if(AC_KEY!=='COLLE_ICI')initializeAppCheck(fa,{provider:new ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});au=getAuth(fa);au.languageCode='fr';
  fs=initializeFirestore(fa,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  onAuthStateChanged(au,function(u){if(busy)return;
-  if(!u){$('auth').hidden=false;$('vf').hidden=true;$('app').hidden=true;document.body.className='';render();return}
+  if(!u){$('home').hidden=false;$('auth').hidden=true;$('vf').hidden=true;$('app').hidden=true;document.body.className='';render();return}
   enter(u)})}
 
 render();
