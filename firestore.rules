@@ -84,8 +84,7 @@ service cloud.firestore {
         && data.q <= 1000000
         && data.bp is number
         && data.bp >= 0
-        && data.d is string
-        && data.d.size() == 10
+        && validDate(data.d)
         && data.n is string
         && data.n.size() <= 160
         && data.ts is number
@@ -153,8 +152,9 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
+      // Un utilisateur lit son propre profil ; seul le patron peut consulter l'équipe.
       allow get, list: if signedInVerified()
-        && (request.auth.uid == uid || isMember(resource.data.bizId));
+        && (request.auth.uid == uid || isPatron(resource.data.bizId));
 
       allow create: if signedInVerified()
         && request.auth.uid == uid
