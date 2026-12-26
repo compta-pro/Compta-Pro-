@@ -403,8 +403,11 @@ function start(){
    DB[col]=s.docs.map(function(d){var o=d.data();o._id=d.id;return o});
    if(col==='moves')DB.moves.sort(function(a,b){return(a.ts||0)-(b.ts||0)});render()},
    function(e){$('xm').textContent=errMsg(e)}))});
- unsub.push(onSnapshot(query(collection(fs,'users'),where('bizId','==',bizId)),function(s){
-  team=s.docs.map(function(d){var o=d.data();o.uid=d.id;return o});renderEq()},function(){}))}
+ if(role==='patron'){
+  unsub.push(onSnapshot(query(collection(fs,'users'),where('bizId','==',bizId)),function(s){
+   team=s.docs.map(function(d){var o=d.data();o.uid=d.id;return o});renderEq()},function(e){$('xm').textContent=errMsg(e)}));
+ }else{team=[];renderEq()}
+}
 function renderEq(){
  $('team').innerHTML=team.map(function(m){return '<div class="row"><div>'+esc(m.name||'')+'<div class="mu">'+(m.role==='patron'?'Patron':'Vendeur')+' · '+esc(m.email||'')+'</div></div>'+(m.role==='vendeur'?'<button class="btn sm" data-ud="'+m.uid+'">Retirer</button>':'')+'</div>'}).join('')}
 $('team').onclick=function(e){var u=e.target.getAttribute('data-ud');if(!u)return;
