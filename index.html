@@ -302,11 +302,11 @@ $('tlist').onclick=async function(e){var pay=e.target.getAttribute('data-pay'),d
  if(pay){var a=+$('tlist').querySelector('[data-pa="'+pay+'"]').value;if(!a||a<=0){$('tm').textContent='Montant invalide.';return}
   try{await put('pays',{t:pay,a:a,d:new Date().toISOString().slice(0,10)});save();render();$('tm').textContent='Règlement enregistré ✓'}catch(x){$('tm').textContent=errMsg(x)}}
  if(del){if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}
-  try{var ids=DB.pays.filter(function(y){return y.t===del}).map(function(y){return y._id});await deleteMany('pays',ids);await rm('parties',del);render()}catch(x){$('tm').textContent=errMsg(x)}}
+  try{var docs=DB.pays.filter(function(y){return y.t===del}).map(function(y){return{col:'pays',id:y._id}});docs.push({col:'parties',id:del});await deleteDocs(docs);render()}catch(x){$('tm').textContent=errMsg(x)}}
 };
 $('plist').onclick=async function(e){var id=e.target.getAttribute('data-del');if(!id)return;
  if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Confirmer ?';return}
- try{var ids=DB.moves.filter(function(m){return m.p===id}).map(function(m){return m._id});await deleteMany('moves',ids);await rm('products',id);render()}
+ try{var docs=DB.moves.filter(function(m){return m.p===id}).map(function(m){return{col:'moves',id:m._id}});docs.push({col:'products',id:id});await deleteDocs(docs);render()}
  catch(x){$('xm').textContent=errMsg(x)}
 };
 var cart=[];
@@ -426,14 +426,13 @@ function putMany(items){
  return batch.commit();
 }
 function put(col,o){return putMany([{col:col,data:o}])}
-async function deleteMany(col,ids){
- for(var i=0;i<ids.length;i+=450){
-  var batch=writeBatch(fs);
-  ids.slice(i,i+450).forEach(function(id){batch.delete(doc(fs,'biz',bizId,col,id))});
-  await batch.commit();
- }
+function deleteDocs(items){
+ if(items.length>500)return Promise.reject(new Error('Suppression annulée : trop de documents à supprimer en une seule opération. Contactez le support.'));
+ var batch=writeBatch(fs);
+ items.forEach(function(item){batch.delete(doc(fs,'biz',bizId,item.col,item.id))});
+ return batch.commit();
 }
-function rm(col,id){return deleteMany(col,[id])}
+function rm(col,id){return deleteDocs([{col:col,id:id}])}
 function start(){
  ['products','moves','parties','pays'].concat(role==='patron'?['expenses']:[]).forEach(function(col){
   unsub.push(onSnapshot(collection(fs,'biz',bizId,col),function(s){
