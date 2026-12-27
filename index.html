@@ -219,6 +219,7 @@ var kind='in';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function qty(id){var q=0;DB.moves.forEach(function(m){if(m.p===id)q+=m.k==='in'?m.q:-m.q});return q}
 function fmt(n){return Number(n).toLocaleString('fr-FR')}
+function validDateInput(v){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(v||''))return false;var d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v}
 function render(){
  var low=0,val=0;
  DB.products.forEach(function(p){var q=qty(p.id);val+=q*p.buy;if(q<=p.alert)low++});
@@ -264,6 +265,7 @@ $('pok').onclick=async function(){
 };
 $('mok').onclick=async function(){
  var p=$('mp').value,q=parseInt($('mq').value,10);
+ if(!validDateInput($('md').value)){$('mm').textContent='Date invalide.';return}
  if(!p){$('mm').textContent='Ajoutez d’abord un produit.';return}
  if(!q||q<1){$('mm').textContent='Quantité invalide.';return}
  if(kind==='out'&&q>qty(p)){$('mm').textContent='Stock insuffisant (disponible : '+qty(p)+').';return}
@@ -306,7 +308,7 @@ $('tlist').onclick=async function(e){var pay=e.target.getAttribute('data-pay'),d
 };
 $('plist').onclick=async function(e){var id=e.target.getAttribute('data-del');if(!id)return;
  if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Confirmer ?';return}
- try{var docs=DB.moves.filter(function(m){return m.p===id}).map(function(m){return{col:'moves',id:m._id}});docs.push({col:'products',id:id});await deleteDocs(docs);render()}
+ try{var history=DB.moves.filter(function(m){return m.p===id});if(history.length){$('xm').textContent='Suppression refusée : ce produit possède un historique de mouvements. Conservez-le pour préserver les ventes et le bilan.';return}await deleteDocs([{col:'products',id:id}]);render()}
  catch(x){$('xm').textContent=errMsg(x)}
 };
 var cart=[];
@@ -343,7 +345,7 @@ $('cpay').onclick=async function(){if(!cart.length){$('cm').textContent='Le pani
 $('dd').value=new Date().toISOString().slice(0,10);
 function renderD(){var h=DB.expenses.slice().sort(function(a,b){return(b.ts||0)-(a.ts||0)});
  $('dlist').innerHTML=h.map(function(x){return '<div class="row"><div>'+esc(x.c)+'<div class="mu">'+x.d+(x.n?' · '+esc(x.n):'')+'</div></div><div class="q out">'+fmt(x.a)+'</div><button class="btn sm" data-dx="'+x._id+'">✕</button></div>'}).join('')}
-$('dok').onclick=async function(){var a=+$('da').value;if(!a||a<=0){$('dm').textContent='Montant invalide.';return}
+$('dok').onclick=async function(){var a=+$('da').value;if(!validDateInput($('dd').value)){$('dm').textContent='Date invalide.';return}if(!a||a<=0){$('dm').textContent='Montant invalide.';return}
  try{await put('expenses',{c:$('dc').value,a:a,d:$('dd').value,n:$('dn').value.trim()});$('da').value='';$('dn').value='';$('dm').textContent='Dépense enregistrée ✓'}
  catch(e){$('dm').textContent=errMsg(e)}
 };
