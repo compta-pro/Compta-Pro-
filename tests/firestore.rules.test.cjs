@@ -213,3 +213,62 @@ test('un vendeur ne lit pas et ne crée pas de dépense', async () => {
     c: 'Transport', a: 100, d: '2026-12-27', n: '', ts: Date.now()
   }));
 });
+
+
+test('un vendeur ne peut ni modifier ni supprimer un produit', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'products', 'prodA'), {
+    id: 'prodA', name: 'Produit modifié', buy: 100, sell: 150, alert: 5, ts: Date.now()
+  }));
+  const { deleteDoc } = require('firebase/firestore');
+  await assertFails(deleteDoc(doc(db, 'biz', BIZ_A, 'products', 'prodA')));
+});
+
+test('un vendeur ne peut ni modifier ni supprimer un mouvement existant', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), 'biz', BIZ_A, 'moves', 'existingMove'), {
+      p: 'prodA', k: 'in', q: 5, bp: 100, d: '2026-12-27', n: 'Initial', ts: Date.now()
+    });
+  });
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'moves', 'existingMove'), {
+    p: 'prodA', k: 'in', q: 50, bp: 100, d: '2026-12-27', n: 'Manipulation', ts: Date.now()
+  }));
+  const { deleteDoc } = require('firebase/firestore');
+  await assertFails(deleteDoc(doc(db, 'biz', BIZ_A, 'moves', 'existingMove')));
+});
+
+test('un mouvement avec une date au mauvais format est refusé', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'moves', 'badDate'), {
+    p: 'prodA', k: 'in', q: 1, bp: 10, d: '27/12/2026', n: 'Test', ts: Date.now()
+  }));
+});
+
+test('une invitation expirée ne peut pas être consommée', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), 'invites', 'a1b2c3d4e5f6'), {
+      bizId: BIZ_A, exp: Date.now() - 1000, used: false, by: 'ownerA'
+    });
+  });
+  const db = env.authenticatedContext('newSeller', {
+    email: 'newSeller@example.test',
+    email_verified: true
+  }).firestore();
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'users', 'newSeller'), {
+    name: 'Nouveau vendeur', email: 'newSeller@example.test', role: 'vendeur',
+    bizId: BIZ_A, cgu: new Date().toISOString(), invite: 'a1b2c3d4e5f6'
+  });
+  batch.update(doc(db, 'invites', 'a1b2c3d4e5f6'), { used: true, usedBy: 'newSeller' });
+  await assertFails(batch.commit());
+});
