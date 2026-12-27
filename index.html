@@ -219,7 +219,7 @@ var kind='in';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function qty(id){var q=0;DB.moves.forEach(function(m){if(m.p===id)q+=m.k==='in'?m.q:-m.q});return q}
 function fmt(n){return Number(n).toLocaleString('fr-FR')}
-function validDateInput(v){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(v||''))return false;var d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v}
+function validDateInput(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return false;var d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v}
 function render(){
  var low=0,val=0;
  DB.products.forEach(function(p){var q=qty(p.id);val+=q*p.buy;if(q<=p.alert)low++});
