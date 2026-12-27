@@ -130,6 +130,38 @@ test('un mouvement qui référence un produit inexistant est refusé', async () 
   }));
 });
 
+test('le patron peut créer une invitation valable au maximum 48 heures', async () => {
+  const db = env.authenticatedContext('ownerA', {
+    email: 'ownerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertSucceeds(setDoc(doc(db, 'invites', 'a1b2c3d4e5f6'), {
+    bizId: BIZ_A, exp: Date.now() + 60 * 60 * 1000, used: false, by: 'ownerA'
+  }));
+  await assertFails(setDoc(doc(db, 'invites', 'a1b2c3d4e5f7'), {
+    bizId: BIZ_A, exp: Date.now() + 49 * 60 * 60 * 1000, used: false, by: 'ownerA'
+  }));
+});
+
+test('un vendeur rejoint une entreprise avec une invitation à usage unique dans un batch', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), 'invites', 'a1b2c3d4e5f6'), {
+      bizId: BIZ_A, exp: Date.now() + 60 * 60 * 1000, used: false, by: 'ownerA'
+    });
+  });
+  const db = env.authenticatedContext('newSeller', {
+    email: 'newSeller@example.test',
+    email_verified: true
+  }).firestore();
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'users', 'newSeller'), {
+    name: 'Nouveau vendeur', email: 'newSeller@example.test', role: 'vendeur',
+    bizId: BIZ_A, cgu: new Date().toISOString(), invite: 'a1b2c3d4e5f6'
+  });
+  batch.update(doc(db, 'invites', 'a1b2c3d4e5f6'), { used: true, usedBy: 'newSeller' });
+  await assertSucceeds(batch.commit());
+});
+
 test('un vendeur ne lit pas et ne crée pas de dépense', async () => {
   const db = env.authenticatedContext('sellerA', {
     email: 'sellerA@example.test',
