@@ -1,91 +1,59 @@
-# Compta-Pro — audit sécurité (branche de travail)
+# Compta-Pro — audit sécurité et fiabilité
 
-## Portée et statut
+## Périmètre et protection
 
-- Branche : `security-audit-2026-12`
-- Aucune modification de `main`.
-- Aucun déploiement Firebase effectué.
-- Les règles de ce dossier ne doivent pas être publiées avant les tests décrits ci-dessous.
+- Tous les changements sont isolés sur la branche `security-audit-2026-12`.
+- La branche `main` et l'application publique n'ont pas été modifiées.
+- Aucune règle Firebase n'a été publiée et aucune donnée réelle n'a été modifiée.
+- Les tests utilisent le projet fictif `demo-compta-pro` dans l'émulateur.
 
-## Corrections déjà apportées sur cette branche
+## Corrections présentes sur la branche
 
-1. La lecture de `users` est limitée au profil de l'utilisateur connecté ou au patron de la même entreprise.
-2. L'application n'écoute la collection `users` pour afficher l'équipe que lorsque le compte connecté est un patron. Le vendeur ne lance plus cette requête.
-3. Les dates des mouvements de stock sont désormais vérifiées avec le même contrôle de format que les dates de paiements et dépenses.
+1. Isolation des données par entreprise et contrôle des rôles patron/vendeur dans les règles Firestore.
+2. Lecture des profils d'équipe réservée au patron ; le vendeur ne lance plus cette requête.
+3. Validation des champs et des types pour produits, mouvements, tiers, paiements, dépenses et invitations.
+4. Création entreprise/profil patron et inscription vendeur/invitation prises en charge par des lots atomiques.
+5. Création d'un produit et de son stock initial dans un seul lot ; panier de vente multi-lignes atomique.
+6. Les messages de réussite attendent la confirmation de Firestore et les erreurs sont remontées à l'interface.
+7. Suppressions liées regroupées atomiquement, avec refus des lots dépassant 500 documents.
+8. La suppression d'un produit qui possède des mouvements est désormais bloquée dans l'interface afin de préserver son historique.
+9. Les dates saisies pour les mouvements et les dépenses sont contrôlées côté interface : format et existence réelle de la date calendaire.
+10. Configuration Firebase Emulator et tests automatisés via GitHub Actions.
 
-## Points encore ouverts — ne pas considérer l'audit comme terminé
+## Tests automatisés
 
-1. Plusieurs actions affichent un message de réussite sans attendre la confirmation de Firestore. La fonction `put()` absorbe actuellement les erreurs, et certaines suppressions sont aussi lancées sans attendre leur résultat. Il faut corriger les gestionnaires d'événements pour afficher la réussite uniquement après une écriture confirmée.
-2. Les ventes sont écrites comme plusieurs documents de mouvement distincts, pas dans une transaction atomique. Une panne au milieu d'un panier peut enregistrer seulement une partie de la vente.
-3. Le contrôle du stock disponible est fait dans le navigateur. Les règles Firestore ne garantissent pas qu'une vente concurrente ne rende pas le stock négatif. Une transaction fiable côté serveur ou une refonte transactionnelle sera nécessaire pour cette garantie.
-4. La vérification de date actuelle contrôle le format YYYY-MM-DD, pas la validité calendaire (par exemple, elle ne rejette pas nécessairement le 31 février).
-5. Les règles n'ont pas encore été compilées ni testées avec le simulateur/emulator Firebase.
+Le jeu de tests contient maintenant 17 scénarios : accès non authentifié et e-mail non vérifié, isolation inter-entreprises, permissions patron/vendeur, création de mouvements, produits et dépenses, lots atomiques, invitations valides/expirées, dates au mauvais format et interdiction pour un vendeur de modifier/supprimer des produits ou mouvements.
 
-## Matrice de tests à exécuter avant toute publication
+**État de validation :** le dernier résultat confirmé avant les quatre nouveaux tests était de 13 tests réussis. Les quatre nouveaux tests ont été ajoutés sur la branche, mais leur exécution CI sur le dernier commit n'est pas encore confirmée. Ne pas présenter les 17 tests comme réussis tant qu'un nouveau passage GitHub Actions ne l'a pas confirmé.
 
-Utiliser des comptes de test et des données fictives, jamais les comptes ou données réels des commerçants.
+## Risques encore ouverts
 
-| Scénario | Résultat attendu |
-|---|---|
-| Utilisateur non connecté lit un produit | Refus |
-| Utilisateur connecté avec e-mail non vérifié lit une donnée | Refus |
-| Vendeur A lit les produits de son entreprise | Autorisé |
-| Vendeur A lit les profils des autres membres | Refus |
-| Vendeur A lit son propre profil | Autorisé |
-| Vendeur A liste les profils de l'équipe | Refus |
-| Patron lit les profils de son entreprise | Autorisé |
-| Membre d'une autre entreprise lit produits, mouvements, tiers ou dépenses | Refus |
-| Vendeur crée un mouvement valide pour un produit existant | Autorisé |
-| Vendeur crée/modifie/supprime un produit | Refus |
-| Vendeur lit ou écrit les dépenses | Refus |
-| Vendeur supprime un autre profil | Refus |
-| Patron retire un vendeur de sa propre entreprise | Autorisé |
-| Invitation expirée ou déjà utilisée | Refus |
-| Invitation valable utilisée avec profil vendeur dans le même batch | Autorisé |
-| Mouvement avec date mal formée ou produit inexistant | Refus |
-| Dépense avec montant nul/négatif ou date mal formée | Refus |
+### 1. Prévention des ventes dépassant le stock — bloquant avant exploitation fiable
 
-## Procédure de validation sur téléphone
+Le stock est calculé en additionnant les mouvements côté navigateur. Deux vendeurs peuvent donc lire le même stock disponible et enregistrer des sorties concurrentes qui le rendent négatif. Le batch rend chaque panier atomique, mais ne protège pas contre cette concurrence.
 
-1. Ouvrir Firebase Console et sélectionner le projet Compta-Pro.
-2. Ne pas appuyer sur « Publier » dans l'onglet Règles pendant cet audit.
-3. Le test le plus fiable nécessite Firebase Emulator Suite / tests automatisés. Le simulateur de règles de la console peut aider pour des lectures/écritures simples, mais il ne suffit pas à valider les opérations atomiques `getAfter()` utilisées lors de l'inscription et de l'utilisation d'une invitation.
-4. Après les tests automatisés, faire une revue des changements puis seulement décider d'une publication contrôlée.
+Une solution robuste nécessite une écriture transactionnelle sur une quantité de stock centralisée et des règles qui imposent la cohérence entre cette quantité et les mouvements, ou un backend de confiance. La refonte doit être testée avec des opérations concurrentes avant publication. Ne pas activer de facturation ni déployer de Cloud Functions sans accord explicite.
 
-## Limite actuelle
+### 2. Archivage des produits
 
-Cette branche est un candidat de correction, pas une preuve de sécurité. L'absence d'erreur visible dans l'éditeur Firebase ne remplace pas les tests d'accès avec plusieurs rôles et plusieurs entreprises.
+L'interface refuse maintenant de supprimer un produit qui a un historique. Il n'existe pas encore de fonction d'archivage. Un patron peut toujours supprimer un produit sans mouvement. Les règles Firestore ne savent pas vérifier simplement l'absence de tous les mouvements associés au moment d'une suppression.
 
+### 3. Configuration Firebase de production
 
-## Travaux complémentaires du 27 décembre 2026
+Les règles n'ont pas été déployées. App Check, les domaines autorisés, le fournisseur reCAPTCHA et l'application effective de l'enforcement n'ont pas été vérifiés dans le projet réel.
 
-- Les écritures Firestore de création produit + stock initial et les ventes multi-lignes utilisent désormais un batch atomique.
-- Les messages de réussite attendent la confirmation de Firebase ; les erreurs sont affichées dans les zones de message.
-- Les suppressions attendent aussi la confirmation. Les suppressions en lots sont découpées pour rester sous la limite de 500 opérations par batch.
-- La vérification de l'existence du produit utilise `getAfter()`, afin de prendre en charge un produit créé dans le même batch que son stock initial tout en limitant les lectures de règles.
-- Ajout d'une configuration Firebase Emulator, d'un jeu de tests automatisés et d'un workflow GitHub Actions.
-- Tests automatisés couvrant désormais : accès non authentifié, e-mail non vérifié, séparation patron/vendeur, séparation inter-entreprises, création de mouvements, restrictions produits/dépenses, stock initial atomique et invitation vendeur à usage unique/expiration.
+### 4. Validation calendaire côté serveur
 
-## Validation technique
+Les règles Firestore vérifient le format `YYYY-MM-DD`, tandis que le contrôle de date calendaire est effectué dans l'interface. Une écriture directe via un client modifié pourrait donc encore transmettre une date impossible.
 
-- Vérification statique de syntaxe JavaScript : aucune erreur détectée dans le script intégré à `index.html` ni dans le fichier de tests.
-- Fichiers JSON `package.json` et `firebase.json` valides.
-- Un premier passage GitHub Actions a terminé les étapes d'installation et de tests avec succès avant l'ajout des tests d'invitation. Les tests élargis doivent être confirmés par un nouveau passage.
-- Les règles Firestore n'ont pas été publiées. L'application publique n'a pas été modifiée.
+## Actions requises avant mise en production
 
+1. Terminer et tester la protection transactionnelle du stock.
+2. Confirmer l'exécution réussie des 17 tests sur le dernier commit.
+3. Prévoir une stratégie d'archivage et de conservation des mouvements.
+4. Vérifier la configuration App Check et les règles dans le projet Firebase réel avec des comptes de test.
+5. Faire une revue finale, puis demander une autorisation explicite avant tout déploiement des règles ou modification de la production.
 
-## Résultats confirmés
+## Conclusion
 
-- GitHub Actions sur le commit `50c2410d2401e92fc2f4e220f07a81ff009d8cbc` : **13 tests réussis, 0 échec**.
-- Les tests incluent la création atomique du compte patron + entreprise, l'inscription vendeur avec invitation à usage unique, les permissions par rôle, l'isolation entre entreprises, le stock initial atomique et un panier de 12 lignes.
-- Les suppressions liées (produit + mouvements, tiers + règlements) sont désormais groupées dans une seule opération atomique. Au-delà de 500 documents, l'opération est refusée plutôt que partiellement exécutée.
-
-## Limites qui restent à traiter avant publication
-
-- Les tests sont exécutés dans l'émulateur Firebase, pas sur le projet Firebase de production.
-- Le contrôle du stock reste côté navigateur : des ventes concurrentes peuvent encore dépasser le stock disponible. Une transaction serveur / Cloud Function est nécessaire pour garantir ce point.
-- Le contrôle de date vérifie le format `YYYY-MM-DD`, mais pas toutes les dates calendaires impossibles.
-- Les suppressions de produits peuvent effacer l'historique de mouvements associé, comme dans le comportement existant. Une politique d'archivage plutôt que de suppression mérite une décision produit.
-- App Check, ses domaines autorisés et son enforcement dans le projet réel restent à vérifier séparément.
-
-**Conclusion :** les 13 tests d'émulateur passent. Cela valide les scénarios couverts, pas l'ensemble de la sécurité ni la configuration de production. Ne pas déployer les règles sans revue finale et test contrôlé du projet réel.
+La branche contient des améliorations de sécurité et de fiabilité, mais Compta-Pro n'est pas encore prêt pour une mise en production sécurisée. Le contrôle concurrent du stock et la validation serveur des dates restent des limites importantes.
