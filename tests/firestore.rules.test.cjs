@@ -272,3 +272,15 @@ test('une invitation expirée ne peut pas être consommée', async () => {
   batch.update(doc(db, 'invites', 'a1b2c3d4e5f6'), { used: true, usedBy: 'newSeller' });
   await assertFails(batch.commit());
 });
+
+
+test('un paiement partiel supérieur au montant du mouvement est refusé', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'moves', 'overpaid'), {
+    p: 'prodA', k: 'out', q: 1, bp: 100, sp: 150, pd: 151,
+    d: '2026-12-27', n: 'Montant incohérent', ts: Date.now()
+  }));
+});
