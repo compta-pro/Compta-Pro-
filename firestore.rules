@@ -66,10 +66,8 @@ service cloud.firestore {
     }
 
     function productExists(bizId, productId) {
-      return (exists(productPath(bizId, productId))
-          && get(productPath(bizId, productId)).data.id == productId)
-        || (existsAfter(productPath(bizId, productId))
-          && getAfter(productPath(bizId, productId)).data.id == productId);
+      // getAfter couvre les produits existants et ceux créés dans le même batch.
+      return getAfter(productPath(bizId, productId)).data.id == productId;
     }
 
     function validMove(data, bizId) {
