@@ -58,10 +58,13 @@ service cloud.firestore {
         && data.name.size() <= 100
         && data.buy is number
         && data.buy >= 0
+        && data.buy <= 1000000000000
         && data.sell is number
         && data.sell >= 0
+        && data.sell <= 1000000000000
         && data.alert is number
         && data.alert >= 0
+        && data.alert <= 1000000
         && data.ts is number;
     }
 
@@ -82,11 +85,12 @@ service cloud.firestore {
         && data.q <= 1000000
         && data.bp is number
         && data.bp >= 0
+        && data.bp <= 1000000000000
         && validDate(data.d)
         && data.n is string
         && data.n.size() <= 160
         && data.ts is number
-        && (!('sp' in data) || (data.sp is number && data.sp >= 0))
+        && (!('sp' in data) || (data.sp is number && data.sp >= 0 && data.sp <= 1000000000000))
         && (data.k != 'out' || ('sp' in data))
         && (!('t' in data) || (
           data.t is string
