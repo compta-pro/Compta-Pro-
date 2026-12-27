@@ -120,6 +120,30 @@ test('le patron peut créer un produit et son stock initial dans un seul batch',
   await assertSucceeds(batch.commit());
 });
 
+test('un vendeur peut enregistrer plusieurs lignes de vente dans un batch', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    const admin = context.firestore();
+    for (let i = 0; i < 12; i++) {
+      const id = 'multi' + i;
+      await setDoc(doc(admin, 'biz', BIZ_A, 'products', id), {
+        id, name: 'Produit ' + i, buy: 10, sell: 20, alert: 1, ts: Date.now()
+      });
+    }
+  });
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  const batch = writeBatch(db);
+  for (let i = 0; i < 12; i++) {
+    batch.set(doc(db, 'biz', BIZ_A, 'moves', 'multiSale' + i), {
+      p: 'multi' + i, k: 'out', q: 1, bp: 10, sp: 20,
+      d: '2026-12-27', n: 'Vente panier', ts: Date.now()
+    });
+  }
+  await assertSucceeds(batch.commit());
+});
+
 test('un mouvement qui référence un produit inexistant est refusé', async () => {
   const db = env.authenticatedContext('sellerA', {
     email: 'sellerA@example.test',
