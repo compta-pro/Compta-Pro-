@@ -270,8 +270,10 @@ $('mok').onclick=async function(){
  if(!q||q<1){$('mm').textContent='Quantité invalide.';return}
  if(kind==='out'&&q>qty(p)){$('mm').textContent='Stock insuffisant (disponible : '+qty(p)+').';return}
  var pr=DB.products.filter(function(x){return x.id===p})[0];if(!pr){$('mm').textContent='Produit introuvable. Actualisez la page.';return}
- var px=$('mpx').value!==''?+$('mpx').value:(kind==='in'?pr.buy:pr.sell);
- try{await put('moves',{p:p,k:kind,q:q,d:$('md').value,n:$('mn').value.trim(),bp:kind==='in'?px:pr.buy,sp:kind==='out'?px:0,t:$('mt').value||undefined,pd:$('mpd').value!==''?+$('mpd').value:undefined});
+ var px=$('mpx').value!==''?+$('mpx').value:(kind==='in'?pr.buy:pr.sell),paid=$('mpd').value!==''?+$('mpd').value:undefined;
+ if(!Number.isFinite(px)||px<0){$('mm').textContent='Prix unitaire invalide.';return}
+ if(paid!==undefined&&(!Number.isFinite(paid)||paid<0||paid>q*px)){$('mm').textContent='Montant payé invalide : il doit être compris entre 0 et '+fmt(q*px)+' FCFA.';return}
+ try{await put('moves',{p:p,k:kind,q:q,d:$('md').value,n:$('mn').value.trim(),bp:kind==='in'?px:pr.buy,sp:kind==='out'?px:0,t:$('mt').value||undefined,pd:paid});
  $('mq').value='';$('mn').value='';$('mpx').value='';$('mpd').value='';$('mm').textContent=(kind==='in'?'Entrée':'Sortie')+' enregistrée ✓';save();render()}
  catch(e){$('mm').textContent=errMsg(e)}
 };
@@ -334,10 +336,12 @@ $('cpay').onclick=async function(){if(!cart.length){$('cm').textContent='Le pani
  var tot=cartTotal(),paid=$('cpd').value!==''?+$('cpd').value:tot,cl=$('cc').value||undefined,d=new Date().toISOString().slice(0,10);
  if(!isFinite(paid)||paid<0||paid>tot){$('cm').textContent='Montant encaissé invalide.';return}
  if(paid<tot&&!cl){$('cm').textContent='Choisissez un client pour une vente à crédit.';return}
- var sale=cart.slice(),items=[];
+ var sale=cart.slice(),items=[],paidLeft=paid;
  for(var i=0;i<sale.length;i++){var l=sale[i],pr=DB.products.filter(function(x){return x.id===l.p})[0];
   if(!pr){$('cm').textContent='Un produit du panier est introuvable. Actualisez la page.';return}
-  items.push({col:'moves',data:{p:l.p,k:'out',q:l.q,bp:pr.buy||0,sp:l.x,d:d,n:'Vente caisse',t:cl,pd:paid<tot?Math.round(l.q*l.x*paid/tot):undefined}});
+  var linePaid=paid<tot?(i===sale.length-1?paidLeft:Math.min(paidLeft,Math.round(l.q*l.x*paid/tot))):undefined;
+  if(linePaid!==undefined)paidLeft-=linePaid;
+  items.push({col:'moves',data:{p:l.p,k:'out',q:l.q,bp:pr.buy||0,sp:l.x,d:d,n:'Vente caisse',t:cl,pd:linePaid}});
  }
  try{await putMany(items);showReceipt(sale,tot,paid,cl,d);cart=[];$('cpd').value='';$('cm').textContent='Vente enregistrée ✓ ('+fmt(tot)+' FCFA)';renderCart()}
  catch(e){$('cm').textContent='Vente non enregistrée : '+errMsg(e)}
