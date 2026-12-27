@@ -55,3 +55,20 @@ Utiliser des comptes de test et des données fictives, jamais les comptes ou don
 ## Limite actuelle
 
 Cette branche est un candidat de correction, pas une preuve de sécurité. L'absence d'erreur visible dans l'éditeur Firebase ne remplace pas les tests d'accès avec plusieurs rôles et plusieurs entreprises.
+
+
+## Travaux complémentaires du 27 décembre 2026
+
+- Les écritures Firestore de création produit + stock initial et les ventes multi-lignes utilisent désormais un batch atomique.
+- Les messages de réussite attendent la confirmation de Firebase ; les erreurs sont affichées dans les zones de message.
+- Les suppressions attendent aussi la confirmation. Les suppressions en lots sont découpées pour rester sous la limite de 500 opérations par batch.
+- La vérification de l'existence du produit utilise `getAfter()`, afin de prendre en charge un produit créé dans le même batch que son stock initial tout en limitant les lectures de règles.
+- Ajout d'une configuration Firebase Emulator, d'un jeu de tests automatisés et d'un workflow GitHub Actions.
+- Tests automatisés couvrant désormais : accès non authentifié, e-mail non vérifié, séparation patron/vendeur, séparation inter-entreprises, création de mouvements, restrictions produits/dépenses, stock initial atomique et invitation vendeur à usage unique/expiration.
+
+## Validation technique
+
+- Vérification statique de syntaxe JavaScript : aucune erreur détectée dans le script intégré à `index.html` ni dans le fichier de tests.
+- Fichiers JSON `package.json` et `firebase.json` valides.
+- Un premier passage GitHub Actions a terminé les étapes d'installation et de tests avec succès avant l'ajout des tests d'invitation. Les tests élargis doivent être confirmés par un nouveau passage.
+- Les règles Firestore n'ont pas été publiées. L'application publique n'a pas été modifiée.
