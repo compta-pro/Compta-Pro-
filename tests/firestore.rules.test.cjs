@@ -130,6 +130,23 @@ test('un mouvement qui référence un produit inexistant est refusé', async () 
   }));
 });
 
+test('un patron peut créer son entreprise et son profil dans le même batch', async () => {
+  const db = env.authenticatedContext('newOwner', {
+    email: 'newOwner@example.test',
+    email_verified: true
+  }).firestore();
+  const newBiz = 'cccccccccccccccc';
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'biz', newBiz), {
+    name: 'Nouvelle boutique', owner: 'newOwner', ts: Date.now()
+  });
+  batch.set(doc(db, 'users', 'newOwner'), {
+    name: 'Nouveau patron', email: 'newOwner@example.test', role: 'patron',
+    bizId: newBiz, cgu: new Date().toISOString()
+  });
+  await assertSucceeds(batch.commit());
+});
+
 test('le patron peut créer une invitation valable au maximum 48 heures', async () => {
   const db = env.authenticatedContext('ownerA', {
     email: 'ownerA@example.test',
