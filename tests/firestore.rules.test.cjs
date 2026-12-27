@@ -284,3 +284,19 @@ test('un paiement partiel supérieur au montant du mouvement est refusé', async
     d: '2026-12-27', n: 'Montant incohérent', ts: Date.now()
   }));
 });
+
+
+test('les prix et seuils hors limites sont refusés', async () => {
+  const db = env.authenticatedContext('ownerA', {
+    email: 'ownerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'products', 'tooExpensive'), {
+    id: 'tooExpensive', name: 'Prix excessif', buy: 1000000000001,
+    sell: 150, alert: 5, ts: Date.now()
+  }));
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'products', 'badAlert'), {
+    id: 'badAlert', name: 'Seuil excessif', buy: 100, sell: 150,
+    alert: 1000001, ts: Date.now()
+  }));
+});
