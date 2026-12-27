@@ -2,7 +2,9 @@
   "name": "compta-pro-security-checks",
   "private": true,
   "scripts": {
-    "test:rules": "firebase emulators:exec --only firestore --project demo-compta-pro \"node --test tests/firestore.rules.test.cjs\""
+    "check:js": "node scripts/check-inline-js.cjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-compta-pro \"node --test tests/firestore.rules.test.cjs\"",
+    "test": "npm run check:js && npm run test:rules"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^3.0.4",
