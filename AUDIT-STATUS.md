@@ -18,13 +18,13 @@
 7. Suppressions liées regroupées atomiquement, avec refus des lots dépassant 500 documents.
 8. La suppression d'un produit qui possède des mouvements est désormais bloquée dans l'interface afin de préserver son historique.
 9. Les dates saisies pour les mouvements et les dépenses sont contrôlées côté interface : format et existence réelle de la date calendaire.
-10. Configuration Firebase Emulator et tests automatisés via GitHub Actions.
+10. Configuration Firebase Emulator et tests automatisés via GitHub Actions. Le workflow vérifie aussi la syntaxe du module JavaScript intégré à `index.html` avant de lancer les tests Firestore.
 
 ## Tests automatisés
 
-Le jeu de tests contient maintenant 17 scénarios : accès non authentifié et e-mail non vérifié, isolation inter-entreprises, permissions patron/vendeur, création de mouvements, produits et dépenses, lots atomiques, invitations valides/expirées, dates au mauvais format et interdiction pour un vendeur de modifier/supprimer des produits ou mouvements.
+Le jeu de tests contient maintenant 18 scénarios : accès non authentifié et e-mail non vérifié, isolation inter-entreprises, permissions patron/vendeur, création de mouvements, produits et dépenses, lots atomiques, invitations valides/expirées, dates au mauvais format et interdiction pour un vendeur de modifier/supprimer des produits ou mouvements.
 
-**État de validation :** le dernier résultat confirmé avant les quatre nouveaux tests était de 13 tests réussis. Les quatre nouveaux tests ont été ajoutés sur la branche, mais leur exécution CI sur le dernier commit n'est pas encore confirmée. Ne pas présenter les 17 tests comme réussis tant qu'un nouveau passage GitHub Actions ne l'a pas confirmé.
+**État de validation :** le dernier résultat confirmé avant les quatre nouveaux tests était de 13 tests réussis. Les cinq nouveaux tests ont été ajoutés sur la branche, mais leur exécution CI sur le dernier commit n'est pas encore confirmée. Ne pas présenter les 17 tests comme réussis tant qu'un nouveau passage GitHub Actions ne l'a pas confirmé.
 
 ## Risques encore ouverts
 
