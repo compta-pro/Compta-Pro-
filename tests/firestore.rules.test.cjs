@@ -6,7 +6,7 @@ const {
   assertSucceeds,
   assertFails
 } = require('@firebase/rules-unit-testing');
-const { doc, getDoc, getDocs, setDoc, collection, query, where } = require('firebase/firestore');
+const { doc, getDoc, getDocs, setDoc, collection, query, where, writeBatch } = require('firebase/firestore');
 
 const PROJECT = 'demo-compta-pro';
 const BIZ_A = 'aaaaaaaaaaaaaaaa';
@@ -102,6 +102,31 @@ test('un vendeur peut créer un mouvement valide mais pas un produit', async () 
   }));
   await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'products', 'prodB'), {
     id: 'prodB', name: 'Produit interdit', buy: 10, sell: 20, alert: 1, ts: Date.now()
+  }));
+});
+
+test('le patron peut créer un produit et son stock initial dans un seul batch', async () => {
+  const db = env.authenticatedContext('ownerA', {
+    email: 'ownerA@example.test',
+    email_verified: true
+  }).firestore();
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'biz', BIZ_A, 'products', 'newProd'), {
+    id: 'newProd', name: 'Nouveau produit', buy: 50, sell: 80, alert: 2, ts: Date.now()
+  });
+  batch.set(doc(db, 'biz', BIZ_A, 'moves', 'openingMove'), {
+    p: 'newProd', k: 'in', q: 5, bp: 50, d: '2026-12-27', n: 'Stock initial', ts: Date.now()
+  });
+  await assertSucceeds(batch.commit());
+});
+
+test('un mouvement qui référence un produit inexistant est refusé', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'moves', 'badMove'), {
+    p: 'unknown', k: 'in', q: 1, bp: 10, d: '2026-12-27', n: 'Test', ts: Date.now()
   }));
 });
 
