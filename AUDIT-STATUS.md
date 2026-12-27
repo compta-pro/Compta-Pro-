@@ -72,3 +72,20 @@ Cette branche est un candidat de correction, pas une preuve de sécurité. L'abs
 - Fichiers JSON `package.json` et `firebase.json` valides.
 - Un premier passage GitHub Actions a terminé les étapes d'installation et de tests avec succès avant l'ajout des tests d'invitation. Les tests élargis doivent être confirmés par un nouveau passage.
 - Les règles Firestore n'ont pas été publiées. L'application publique n'a pas été modifiée.
+
+
+## Résultats confirmés
+
+- GitHub Actions sur le commit `50c2410d2401e92fc2f4e220f07a81ff009d8cbc` : **13 tests réussis, 0 échec**.
+- Les tests incluent la création atomique du compte patron + entreprise, l'inscription vendeur avec invitation à usage unique, les permissions par rôle, l'isolation entre entreprises, le stock initial atomique et un panier de 12 lignes.
+- Les suppressions liées (produit + mouvements, tiers + règlements) sont désormais groupées dans une seule opération atomique. Au-delà de 500 documents, l'opération est refusée plutôt que partiellement exécutée.
+
+## Limites qui restent à traiter avant publication
+
+- Les tests sont exécutés dans l'émulateur Firebase, pas sur le projet Firebase de production.
+- Le contrôle du stock reste côté navigateur : des ventes concurrentes peuvent encore dépasser le stock disponible. Une transaction serveur / Cloud Function est nécessaire pour garantir ce point.
+- Le contrôle de date vérifie le format `YYYY-MM-DD`, mais pas toutes les dates calendaires impossibles.
+- Les suppressions de produits peuvent effacer l'historique de mouvements associé, comme dans le comportement existant. Une politique d'archivage plutôt que de suppression mérite une décision produit.
+- App Check, ses domaines autorisés et son enforcement dans le projet réel restent à vérifier séparément.
+
+**Conclusion :** les 13 tests d'émulateur passent. Cela valide les scénarios couverts, pas l'ensemble de la sécurité ni la configuration de production. Ne pas déployer les règles sans revue finale et test contrôlé du projet réel.
