@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');
 
 const html = fs.readFileSync('index.html', 'utf8');
-const match = html.match(/<script\\s+type=["']module["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+const match = html.match(/<script\s+type=["']module["'][^>]*>([\s\S]*?)<\/script>/i);
 
 if (!match) {
   console.error('Aucun script JavaScript module trouvé dans index.html.');
@@ -15,7 +15,7 @@ const result = spawnSync(process.execPath, ['--check', '--input-type=module'], {
 });
 
 if (result.status !== 0) {
-  process.stderr.write(result.stderr || result.stdout || 'Échec de vérification JavaScript.\\n');
+  process.stderr.write(result.stderr || result.stdout || 'Échec de vérification JavaScript.\n');
   process.exit(result.status || 1);
 }
 
