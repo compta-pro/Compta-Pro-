@@ -347,8 +347,10 @@ $('dok').onclick=async function(){var a=+$('da').value;if(!a||a<=0){$('dm').text
  try{await put('expenses',{c:$('dc').value,a:a,d:$('dd').value,n:$('dn').value.trim()});$('da').value='';$('dn').value='';$('dm').textContent='Dépense enregistrée ✓'}
  catch(e){$('dm').textContent=errMsg(e)}
 };
-$('dlist').onclick=function(e){var id=e.target.getAttribute('data-dx');if(!id)return;
- if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}rm('expenses',id)};
+$('dlist').onclick=async function(e){var id=e.target.getAttribute('data-dx');if(!id)return;
+ if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}
+ try{await rm('expenses',id);renderD()}catch(x){$('dm').textContent=errMsg(x)}
+};
 var dip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;$('inst').hidden=false});
 $('inst').onclick=function(){if(dip){dip.prompt();dip.userChoice.finally(function(){dip=null;$('inst').hidden=true})}};
 window.addEventListener('appinstalled',function(){$('inst').hidden=true});
@@ -372,9 +374,10 @@ $('plist').addEventListener('click',function(e){var id=e.target.getAttribute('da
  var p=DB.products.filter(function(x){return x.id===id})[0];if(!p)return;
  editId=id;$('pn').value=p.name;$('pp').value=p.buy;$('ps').value=p.sell;$('pa').value=p.alert;$('pi').value='0';$('pi').disabled=true;
  $('pok').textContent='Enregistrer les modifications';$('pm').textContent='Modification de « '+p.name+' ». Le stock ne change pas.';$('pn').focus();$('prod').scrollIntoView()});
-$('hist').addEventListener('click',function(e){var id=e.target.getAttribute('data-mdel');if(!id)return;
+$('hist').addEventListener('click',async function(e){var id=e.target.getAttribute('data-mdel');if(!id)return;
  if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}
- rm('moves',id)});
+ try{await rm('moves',id)}catch(x){$('xm').textContent=errMsg(x)}
+});
 $('tlist').addEventListener('click',function(e){var id=e.target.getAttribute('data-rel');if(!id)return;
  var t=DB.parties.filter(function(x){return x.id===id})[0];if(!t)return;
  var bn=$('ttl').textContent.replace('📦 ',''),ph=t.ph?t.ph.replace(/\D/g,''):'';if(ph.length===8)ph='226'+ph;
@@ -423,11 +426,12 @@ function putMany(items){
  return batch.commit();
 }
 function put(col,o){return putMany([{col:col,data:o}])}
-function deleteMany(col,ids){
- if(!ids.length)return Promise.resolve();
- var batch=writeBatch(fs);
- ids.forEach(function(id){batch.delete(doc(fs,'biz',bizId,col,id))});
- return batch.commit();
+async function deleteMany(col,ids){
+ for(var i=0;i<ids.length;i+=450){
+  var batch=writeBatch(fs);
+  ids.slice(i,i+450).forEach(function(id){batch.delete(doc(fs,'biz',bizId,col,id))});
+  await batch.commit();
+ }
 }
 function rm(col,id){return deleteMany(col,[id])}
 function start(){
@@ -443,9 +447,10 @@ function start(){
 }
 function renderEq(){
  $('team').innerHTML=team.map(function(m){return '<div class="row"><div>'+esc(m.name||'')+'<div class="mu">'+(m.role==='patron'?'Patron':'Vendeur')+' · '+esc(m.email||'')+'</div></div>'+(m.role==='vendeur'?'<button class="btn sm" data-ud="'+m.uid+'">Retirer</button>':'')+'</div>'}).join('')}
-$('team').onclick=function(e){var u=e.target.getAttribute('data-ud');if(!u)return;
+$('team').onclick=async function(e){var u=e.target.getAttribute('data-ud');if(!u)return;
  if(e.target.getAttribute('data-ok')!=='1'){e.target.setAttribute('data-ok','1');e.target.textContent='Sûr ?';return}
- deleteDoc(doc(fs,'users',u)).catch(function(x){$('xm').textContent=errMsg(x)})};
+ try{await deleteDoc(doc(fs,'users',u))}catch(x){$('xm').textContent=errMsg(x)}
+};
 var justSent=false;
 function showVerify(u,send){$('home').hidden=true;$('auth').hidden=true;$('app').hidden=true;$('vf').hidden=false;
  $('vfm').textContent='Nous avons envoyé un lien de confirmation à '+u.email+'. Ouvrez votre messagerie (regardez aussi les courriers indésirables), appuyez sur le lien, puis revenez ici et appuyez sur « J’ai vérifié mon e-mail ».';
