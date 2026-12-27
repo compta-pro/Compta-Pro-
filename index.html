@@ -209,7 +209,7 @@ label{font-size:13px;color:var(--mu)}
 </div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,sendEmailVerification,updateProfile} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc,deleteDoc,collection,onSnapshot,query,where,writeBatch} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 var DB={products:[],moves:[],parties:[],pays:[],expenses:[]};
@@ -472,7 +472,7 @@ $('invcp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeTe
 $('out').onclick=function(){unsub.forEach(function(f){f()});unsub=[];DB={products:[],moves:[],parties:[],pays:[],expenses:[]};signOut(au)};
 if(cfg.apiKey==='COLLE_ICI'){$('am2').textContent='Configuration Firebase manquante : colle ta config en haut du script (voir LISEZMOI.md).'}
 else{var fa=initializeApp(cfg);
- var AC_KEY='6LfrQj0uAAAAAJqHuPeGnVt2KBrbSEkdUoHqdyW6';if(AC_KEY!=='COLLE_ICI')initializeAppCheck(fa,{provider:new ReCaptchaV3Provider(AC_KEY),isTokenAutoRefreshEnabled:true});au=getAuth(fa);au.languageCode='fr';
+ var AC_KEY='6LfrQj0uAAAAAJqHuPeGnVt2KBrbSEkdUoHqdyW6';if(AC_KEY!=='COLLE_ICI')initializeAppCheck(fa,{provider:new ReCaptchaEnterpriseProvider(AC_KEY),isTokenAutoRefreshEnabled:true});au=getAuth(fa);au.languageCode='fr';
  fs=initializeFirestore(fa,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
  onAuthStateChanged(au,function(u){if(busy)return;
   if(!u){$('home').hidden=false;$('auth').hidden=true;$('vf').hidden=true;$('app').hidden=true;document.body.className='';render();return}
