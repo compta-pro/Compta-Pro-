@@ -1,0 +1,117 @@
+const fs = require('node:fs');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  initializeTestEnvironment,
+  assertSucceeds,
+  assertFails
+} = require('@firebase/rules-unit-testing');
+const { doc, getDoc, getDocs, setDoc, collection, query, where } = require('firebase/firestore');
+
+const PROJECT = 'demo-compta-pro';
+const BIZ_A = 'aaaaaaaaaaaaaaaa';
+const BIZ_B = 'bbbbbbbbbbbbbbbb';
+let env;
+
+async function seed() {
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore();
+    await setDoc(doc(db, 'biz', BIZ_A), { name: 'Boutique A', owner: 'ownerA', ts: 1 });
+    await setDoc(doc(db, 'biz', BIZ_B), { name: 'Boutique B', owner: 'ownerB', ts: 1 });
+    await setDoc(doc(db, 'users', 'ownerA'), {
+      name: 'Patron A', email: 'ownerA@example.test', role: 'patron', bizId: BIZ_A, cgu: 'test'
+    });
+    await setDoc(doc(db, 'users', 'sellerA'), {
+      name: 'Vendeur A', email: 'sellerA@example.test', role: 'vendeur', bizId: BIZ_A, cgu: 'test'
+    });
+    await setDoc(doc(db, 'users', 'ownerB'), {
+      name: 'Patron B', email: 'ownerB@example.test', role: 'patron', bizId: BIZ_B, cgu: 'test'
+    });
+    await setDoc(doc(db, 'biz', BIZ_A, 'products', 'prodA'), {
+      id: 'prodA', name: 'Produit test', buy: 100, sell: 150, alert: 5, ts: 1
+    });
+  });
+}
+
+test.before(async () => {
+  env = await initializeTestEnvironment({
+    projectId: PROJECT,
+    firestore: { rules: fs.readFileSync('firestore.rules', 'utf8') }
+  });
+});
+
+test.beforeEach(async () => {
+  await env.clearFirestore();
+  await seed();
+});
+
+test.after(async () => {
+  if (env) await env.cleanup();
+});
+
+test('un visiteur non connecté ne lit pas les produits', async () => {
+  const db = env.unauthenticatedContext().firestore();
+  await assertFails(getDoc(doc(db, 'biz', BIZ_A, 'products', 'prodA')));
+});
+
+test('un compte dont l’e-mail n’est pas vérifié ne lit pas les produits', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: false
+  }).firestore();
+  await assertFails(getDoc(doc(db, 'biz', BIZ_A, 'products', 'prodA')));
+});
+
+test('un vendeur lit son profil mais ne lit pas la liste de l’équipe', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertSucceeds(getDoc(doc(db, 'users', 'sellerA')));
+  await assertFails(getDoc(doc(db, 'users', 'ownerA')));
+  await assertFails(getDocs(query(collection(db, 'users'), where('bizId', '==', BIZ_A))));
+});
+
+test('le patron lit la liste des profils de sa propre entreprise', async () => {
+  const db = env.authenticatedContext('ownerA', {
+    email: 'ownerA@example.test',
+    email_verified: true
+  }).firestore();
+  const result = await assertSucceeds(
+    getDocs(query(collection(db, 'users'), where('bizId', '==', BIZ_A)))
+  );
+  assert.equal(result.size, 2);
+});
+
+test('un vendeur ne lit pas les données d’une autre entreprise', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(getDoc(doc(db, 'biz', BIZ_B, 'products', 'prodA')));
+});
+
+test('un vendeur peut créer un mouvement valide mais pas un produit', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertSucceeds(setDoc(doc(db, 'biz', BIZ_A, 'moves', 'moveA'), {
+    p: 'prodA', k: 'out', q: 1, bp: 100, sp: 150,
+    d: '2026-12-27', n: 'Vente test', ts: Date.now()
+  }));
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'products', 'prodB'), {
+    id: 'prodB', name: 'Produit interdit', buy: 10, sell: 20, alert: 1, ts: Date.now()
+  }));
+});
+
+test('un vendeur ne lit pas et ne crée pas de dépense', async () => {
+  const db = env.authenticatedContext('sellerA', {
+    email: 'sellerA@example.test',
+    email_verified: true
+  }).firestore();
+  await assertFails(getDocs(collection(db, 'biz', BIZ_A, 'expenses')));
+  await assertFails(setDoc(doc(db, 'biz', BIZ_A, 'expenses', 'expenseA'), {
+    c: 'Transport', a: 100, d: '2026-12-27', n: '', ts: Date.now()
+  }));
+});
